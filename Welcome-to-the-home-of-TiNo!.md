@@ -1,7 +1,7 @@
 ![TiNo Logo](https://github.com/nurazur/TiNo/blob/master/TiNo_Logo4.png)
 
-TiNo means "Tiny Node". The Logo shows a small housing by its frame around the word "TiNo". The 'i' is extended to symbolize an Antenna that radiates. The green color symbolizes the color of the PCB inside. 
-
+###### TiNo means "Tiny Node". The Logo shows a small housing by its frame around the word "TiNo". The 'i' is extended to symbolize an Antenna that radiates. The green color symbolizes the color of the PCB inside. 
+____
 # Wireless Sensors with ultimate simplicity, lowest cost and best performance!
 Long Range – Low Cost – Secure – Tiny Sensor Nodes for IoT
 ## About TiNo
