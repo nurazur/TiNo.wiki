@@ -30,6 +30,7 @@
 - 8 MHz clock for gateway receiver
 - I2C bus
 - min 4 additional GPIO
+- Battery monitoring during transmit burst
 - CPU can be locked to avoid reading the flash code
     
 ## Sensors
