@@ -2,14 +2,14 @@
 - Operating Voltage from ca. 1.8V to 3.6V
 - Operating Temperature -40 to +85 degC
 - Operates with a CR2032 cell up to 5 years
-- various PCBs fitting into selected PVC boxes  
+- various PCBs fitting into selected PVC boxes (PVC material limits operation range!)
     
 ## Radio
 - RFM69CW, RFM69HCW, RFM95, CC1101 Module
 - bidirectional communication
 - ISM Band (Europe: 433MHz / 868MHz, US:315MHz / 915Mhz)
-- 2GFSK Modulation
-- Center frequeny adjustable
+- 2GFSK Modulation, 19200 Bd, FM deviation 30kHz
+- Center frequency adjustable
 - Frequency correction can be calibrated
 - Transmit power from -18 dBm to 20dBm, 10 dBm typ.
 - Link budget up to 120dB
