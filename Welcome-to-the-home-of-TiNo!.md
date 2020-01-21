@@ -16,3 +16,7 @@ TiNo (“**Ti**ny **No**de”) is originally a wireless sensor, for example a te
 - optimized security
 - ultimate simplicity
 - excellent reliability
+
+The TiNo Project is completely open source and documented at github. Building a TiNo sensor is very simple: Assemble the PCB, flash firmware with the Arduino IDE, configure it using the serial interface, insert PCB into the matchbox enclosure, and then lets go! Some hesitate to solder the sensor directly on the PCB. For those, the TiNo PCB has a place holder for sensor modules! The PCB’s fit into commercially available enclosures in the size of a matchbox, or even smaller! So no more 3D printing of custom housing designs! All components are readily available on the market at very low prices.
+
+The TiNo family of devices has been developed with simplicity, low cost and best performance in mind. We have prepared the documentation at github as comprehensive and complete as possible.
