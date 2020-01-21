@@ -58,3 +58,4 @@
 - RF traffic encrypted with individual Passphrase
 - CPU can be locked to avoid reading the flash code
 - EEPROM encrypted to avoid tempering of configuration
+- "Rolling Codes". Together with Encryption it will be VERY difficult to "copy and paste" a RF Pattern.
