@@ -4,6 +4,8 @@
 ____
 # Wireless Sensors with ultimate simplicity, lowest cost and best performance!
 Long Range – Low Cost – Secure – Tiny Sensor Nodes for IoT
+
+![](https://github.com/nurazur/TiNo/blob/master/matchbox.jpg)
 ## About TiNo
 TiNo (“**Ti**ny **No**de”) is originally a wireless sensor, for example a temperature / humidity meter, which periodically takes a measurement and sends the result by means of a short RF activity (“Burst”) to a gateway, for example a Raspberry Pi. The gateway processes the signal and stores measurements in a data base, so that data can be visualised using cloud services, such as Grafana. TiNo also can be used as a monitoring or acting device. For example it can observe the opening/closing of doors and windows. Because of its security features it is perfectly suited to work as a actor, for example switching power plugs, door opener, door drives, thermostat control…
 ## What makes TiNo so special:
