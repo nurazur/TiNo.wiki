@@ -313,7 +313,7 @@ Die Leiterplatten bestelle ich gerne bei [seeedstudio](https://www.seeedstudio.c
 ### Mechanik (Gehäuse)
 ich stelle hier zwei verschiedene Leiterplattendesigns vor:
 Die erste Leiterplatte verwendet die RFM69HCW bzw. RFM95 Pinbelegung und ist für das [Strapubox SP2043 Gehäuse]( ​https://de.elv.com/strapubox-kunststoff-gehaeuse-mg-307-abs-45-x-30-x-16-mm-schwarz-101669​) konzipiert. Damit kann man im Prinzip auch einen LoRa Node verwirklichen, entsprechende Software gibt es passend im Netz.
-Die zweite Leiterplatte ist mit der Pinbelegung des RFM69CW (kompatibel mit RFM12B) und für das [Strapubox MG307 Gehäuse](https://www.elv.de/strapubox-kunststoff-gehaeuse-mg-307-abs-45-x-30-x-22-mm-grau.html). Dies ist die kostensparendste Variante, da das Gehäuse weniger als 1 EUR kostet und auch der RFM69CW deutlich günstiger zu haben ist als ein RFM69HCW. 
+Die zweite Leiterplatte ist mit der Pinbelegung des RFM69CW (kompatibel mit RFM12B) und für das [Strapubox MG307 Gehäuse]( ​https://de.elv.com/strapubox-kunststoff-gehaeuse-mg-307-abs-45-x-30-x-16-mm-schwarz-101669​). Dies ist die kostensparendste Variante, da das Gehäuse weniger als 1 EUR kostet und auch der RFM69CW deutlich günstiger zu haben ist als ein RFM69HCW. 
 ## Elektronik 
 ### Schaltplan erklärt
 Das Besondere am TiNo ist dass die Schaltung wirklich nicht kompliziert ist. 
