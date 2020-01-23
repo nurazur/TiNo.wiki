@@ -1,2 +1,87 @@
 
-coming soon!
+# Projekt Tino
+"**TI**ny **NO**de" : battery operated wireless sensor or wireless actor. 
+Object of the project is the development of small size, cost effective battery powered wireless sensors. The sensors communicate with gateways, like a Raspberry Pi. 
+Targets of the development are:
+
+- low cost (BOM below 5 Euro)
+- very small size (matchbox)
+- very low power consumption
+- ultra low sleep current
+- long battery life time: 5 years and more on a CR2032 cell
+- long range (what ever this means :-), but its realy long)
+- simplicity
+- high grade of communication security
+- Plug&Play Firmware
+- a certain grade of manufacturability.
+
+
+Sensors can be almost any, like temperature, relative humidity, air pressure, altitude meter, light intensity, UV Index, 
+movement detectors, Reed switches, etc. However sensors have to be specified to work down to 2.2V. Otherwise the charge of the battery can not be fully used.
+
+PCBs fit into low cost PVC boxes with the size of a matchbox that are readily available on the market. 
+
+## Content
+- [Project Discription](#beschreibung-des-projekts)
+- [Concept](#das-konzept)
+- [How does it work?](#wie-funktionierts)
+- [IDE setup](#ide-einrichten)
+- [Compile and Flash Software](#software-kompilieren-und-flashen)
+- [Configuration of Nodes](#nodes-konfigurieren)
+- [Build a TiNo](#nachbau)
+- [Elektronics](#elektronik)
+- [Printed Circuit Boards (PCB's)](#leiterplatten)
+- [Mechanics](#mechanik) (Gehäuse)
+
+## Project Discription
+A TiNo sensor takes measurements periodically, for example a temperature reading, and transmits the result over the air to a base station (gateway). The gateway then processes the received data and stores them, which, for example, can be used by cloud services. TiNo can also be used as a monitoring system, for example it can report the opening of doors or windows.
+
+The development started searching for commercially available and affordable enclosures and estimating the required real estate for the PCB's.
+The result is a wireless sensor which has been optimised in all important areas in the size of a matchbox. I call it TINO = **TI**ny **NO**de. Later it will become the **TI**ny **N**etw**O**rk. Regarding software there is still a lot of work to do. 
+
+## Concept
+### Minimal Cost:
+At the moment the choice of the  ATMega328 processors together with the RFM69CW RF-module is the lowest possible cst variant for makers. There is no need for a LDO or a DC-DC converter. All modules, including the sensor, are directly operated by a 3V CR2032 cell, two AAA batteries or two AA batteries. More cost savings can be realized if the PCB real estate is minimized. This way more PCB's can be acommodated on a multi-frame PCB in production. 
+### Minimal Size
+Due to the used frequencies in the ISM Band we cannot downsize the sensor as desired, without big concessions to performance. 
+With dimensions of approximately 35 x 50 mm I have had good experiences in the 868MHz ISM Band. The 433MHz ISM Band works sufficient as well. 
+### Minimal current consumption
+Consistent implementation of the possibilities of the ATMega328 processor. Optimization of RF parameters. Optimization of powering the system. Use of energy-saving sensors.
+### Maximum Battery life time
+The life time of a battery depends on its use case. it essentially consists of 4 components: 
+1. The battery. TiNo sensors use a CR2032 coin cell. This kind of battery has a typical usable capacity of 200mAh.
+2. energy consumption of a single transmit pulse. I optimized the duration of the transmit pulse as well as the power consumption during the pulse.
+3. Sleep current. The sleep curren was optimized as well. using an external 32.678kHz clock crystal the processor works in sleep mode like a RTC (Real Time Clock). This way I measured sleep currents as low as 1.2µA. Without clock crystal the internal RC oscillator is used. This will consume approximately 4µA, which still is a very good value.
+4. The number of transmit pulses per time. With a rate of one pulse per minute the current consumption of the pulses dominates. With a rate of one pulse per hour the sleep current outweighs the current consumption of the transmit pulses.
+A typical temperature/humidity sensor transmits one pulse every 30 minutes, so a CR2032 cell should have a life time of 5 years or even longer.
+In case you understand German,[in my Blog](https://nurazur.wordpress.com/2018/02/25/batterielebensdauer-eines-tx-nodes-verlaengern-mit-einem-32-768-khz-quarz/) I have explained all this extensively.
+### Maximum Range
+Optimization of the Layouts. Optimization of the RF parameters. this increases RF sensitivity considerably. Optimization of the RF driver to achieve maximum transmit power.
+### Maximum Security
+The transmitted message is encrypted. The key cannot be read from flash memory if the processor has been locked for reading before. "Rolling codes" are used so that each message is more or less unique and makes eavesdropping pretty difficult.
+### Simplicity
+In some areas there is still room for improvement, admitted.
+#### Plug&Play Firmware
+There is a module available in the Boards Manager of the Arduino IDE.
+#### Straightforward Hardware
+## How does it work?
+A TiNo is a sensor which takes periodically measurements and transmits the results using radio frequencies to a gateway. Usually this gateway consists of another TiNo, configured as a receiver node, and a Raspberyy Pi. The two communicate over the serial interface. The gateway receives the RF signal, decodes it, filters out erroneous data and communicates plausible data to the Raspberry Pi. Additionally the message is acknolegded if requested. The protocol used between the receiving TiNo and the Raspberry Pi is simple, but it could possibly follow any arbitrary standard, for example RFLink. 
+By default TiNos can react to external events, for example Reed contacts.
+A program running on the Raspberry Pi processes and records the data coming from the receiving TiNo. A web application can use these data and display them graphically. However, this is not (yet) part of the TiNo project. 
+Two TiNo's are required to establish a wireless connection. One needs to be configured as a "sender", the other one as a "receiver". 
+
+
+### Hardware architecture
+TiNo Boards are developped as simple as possible:
+- directly powered by a 3V battery.
+- ATMega328p-au processor
+- RFM69CW or RFM69HCW or RFM95 module from HopeRF
+- Footprint for a HTU21D/SHT20/SHT21/SHT25 on PCB
+- any I2C Sensor can be connected. 
+- Battery holder (CR2032 cell)
+- ISP (in-System-Programming) Adapter, 2x3 Pin row
+- FTDI Adapter, 1x6 Pin row
+- configurable GPIO's usable for external digital events
+- Status LED
+- some Boards have a optional SMA socket for an external antenna
+- all PCB's are conceptually developped for defined enclodures, but can be used otherwise (of course!)
