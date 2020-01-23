@@ -86,4 +86,18 @@ TiNo Boards are developped as simple as possible:
 - some Boards have a optional SMA socket for an external antenna
 - all PCB's are conceptually developped for defined enclodures, but can be used otherwise (of course!)
 
+### Software architecture
+![TiNo Sensor Software Architektur](https://github.com/nurazur/TiNo/blob/master/sw_flow.jpg)
+
+
+## IDE setup
+- launch Arduino IDE.
+- open `File->Preferences`.
+- at `Additional Boards Manager URL's` enter this link:
+`https://raw.githubusercontent.com/nurazur/TiNo/master/package_tino_index.json`
+- Navigate to `Tools->Board`: this opens a long list. at the top, click `Boards Manager...`
+- search for `Tiny Node AVR Boards` in the boards manager.
+- click `Install`. 
+This installs all libraries which are required to operate the wireless protocol.
+
 to be continued...
