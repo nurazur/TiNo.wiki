@@ -25,13 +25,13 @@ PCBs fit into low cost PVC boxes with the size of a matchbox that are readily av
 - [Project Discription](#project-discription)
 - [Concept](#concept)
 - [How does it work?](#how-does-it-work)
-- [IDE setup](#ide-einrichten)
-- [Compile and Flash Software](#software-kompilieren-und-flashen)
-- [Configuration of Nodes](#nodes-konfigurieren)
-- [Build a TiNo](#nachbau)
-- [Elektronics](#elektronik)
-- [Printed Circuit Boards (PCB's)](#leiterplatten)
-- [Mechanics](#mechanik) (Gehäuse)
+- [IDE setup](#ide-setup)
+- [Compile and Flash Software](#compile-and-flash-software)
+- [Configuration of Nodes](#configuration-of-nodes)
+- [Build a TiNo](#build-a-tino)
+- [Elektronics](#electronics)
+- [Printed Circuit Boards (PCB's)](#printed-circuit-boards-pcbs)
+- [Mechanics](#mechanics)
 
 ## Project Discription
 A TiNo sensor takes measurements periodically, for example a temperature reading, and transmits the result over the air to a base station (gateway). The gateway then processes the received data and stores them, which, for example, can be used by cloud services. TiNo can also be used as a monitoring system, for example it can report the opening of doors or windows.
@@ -85,3 +85,5 @@ TiNo Boards are developped as simple as possible:
 - Status LED
 - some Boards have a optional SMA socket for an external antenna
 - all PCB's are conceptually developped for defined enclodures, but can be used otherwise (of course!)
+
+to be continued...
