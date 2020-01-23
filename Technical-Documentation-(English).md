@@ -22,9 +22,9 @@ movement detectors, Reed switches, etc. However sensors have to be specified to 
 PCBs fit into low cost PVC boxes with the size of a matchbox that are readily available on the market. 
 
 ## Content
-- [Project Discription](#beschreibung-des-projekts)
-- [Concept](#das-konzept)
-- [How does it work?](#wie-funktionierts)
+- [Project Discription](#project-discription)
+- [Concept](#concept)
+- [How does it work?](#how-does-it-work)
 - [IDE setup](#ide-einrichten)
 - [Compile and Flash Software](#software-kompilieren-und-flashen)
 - [Configuration of Nodes](#nodes-konfigurieren)
