@@ -91,6 +91,10 @@ TiNo Boards are developped as simple as possible:
 
 
 ## IDE setup
+### prerequisites
+You should know what the Arduino IDE is, and you need to install it on your PC. Also, you should know what a "sketch" is.
+The following is easier to understand if you know what a "bootloader" is, 
+### Install libraries
 - launch Arduino IDE.
 - open `File->Preferences`.
 - at `Additional Boards Manager URL's` enter this link:
@@ -98,6 +102,20 @@ TiNo Boards are developped as simple as possible:
 - Navigate to `Tools->Board`: this opens a long list. at the top, click `Boards Manager...`
 - search for `Tiny Node AVR Boards` in the boards manager.
 - click `Install`. 
-This installs all libraries which are required to operate the wireless protocol.
+This installs all libraries required to operate the wireless protocol.
+
+### Burn Fuses, flash Bootloader
+The receiver (or "gateway") needs to be compiled for a board with 8MHz clock. Likewise, a sensor (sender) has to be compiled for a board with 1 MHz clock.
+For that, choose the version depending on your personal preferences `Tools->Setup->Gateway, 8MHz, internal Osc` (without bootloader) or `Tools->Setup->Gateway, 8MHz, int.Osc., bootloader` (with bootloader). Analog to the setup of receiver boards, for a sensor board you need to chose, depending on your personal preferences, `Tools->Setup->Sensor, 1MHz, internal Osc.` (no bootloader) or `Tools->Setup->Sensor, 1MHz, int. Osc., bootloader` (with bootloader).
+
+Now the "Fuses" have to be programmed ("burned"). These are 3 Bytes of specially protected memory in the processor which determine the general behaviour of the processor; The meaning of each bit of these 3 bytes can be studied in the processor's data sheet.
+On [this web page](http://www.engbedded.com/fusecalc) it is possible to define or to decode the meaning. Generally speaking we define clock frequency of the processor,  external crystal or internal clock, and the size of the bootloader - if any.
+The process happens in the Arduino IDE simultaneously with flashing the bootloader. In the life time of a TiNo you do this exactly one time. After that you can flash sketches without "burning fuses". The term "Burn Bootloader" is somewhat confusing, because even if you don't want to use a bootloader you need to select this option just to burn the fuses. It should read exactly as "burn fuses and then flash bootloader".
+
+To burn fuses and flash the bootloader (one-time operation):
+1. Connect Arduino Programmer to the ISP connector on TiNoan den ISP des Boards anschliessen
+2. in the IDE, select the COM Port of the programmers `Tools->Port`
+3. Click `Tools->Burn Bootloader`. If you choose to
+
 
 to be continued...
