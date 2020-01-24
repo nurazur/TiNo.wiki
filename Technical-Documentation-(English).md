@@ -1,8 +1,8 @@
 
 # Projekt Tino
-"**TI**ny **NO**de" : battery operated wireless sensor or wireless actor. 
-Object of the project is the development of small size, cost effective battery powered wireless sensors. The sensors communicate with gateways, like a Raspberry Pi. 
-Targets of the development are:
+<p align='justify'>"**TI**ny **NO**de" : battery operated wireless sensor or wireless actor. 
+Object of the project is the development of small size, cost effective battery powered wireless sensors. The sensors communicate with gateways, like a Raspberry Pi. Targets of the development are:</p>
+
 
 - low cost (BOM below 5 Euro)
 - very small size (matchbox)
@@ -34,10 +34,10 @@ PCBs fit into low cost PVC boxes with the size of a matchbox that are readily av
 - [Mechanics](#mechanics)
 
 ## Project Discription
-A TiNo sensor takes measurements periodically, for example a temperature reading, and transmits the result over the air to a base station (gateway). The gateway then processes the received data and stores them, which, for example, can be used by cloud services. TiNo can also be used as a monitoring system, for example it can report the opening of doors or windows.
+<p align='justify'>A TiNo sensor takes measurements periodically, for example a temperature reading, and transmits the result over the air to a base station (gateway). The gateway then processes the received data and stores them, which, for example, can be used by cloud services. TiNo can also be used as a monitoring system, for example it can report the opening of doors or windows.
 
 The development started searching for commercially available and affordable enclosures and estimating the required real estate for the PCB's.
-The result is a wireless sensor which has been optimised in all important areas in the size of a matchbox. I call it TINO = **TI**ny **NO**de. Later it will become the **TI**ny **N**etw**O**rk. Regarding software there is still a lot of work to do. 
+The result is a wireless sensor which has been optimised in all important areas in the size of a matchbox. I call it TINO = **TI**ny **NO**de. Later it will become the **TI**ny **N**etw**O**rk. Regarding software there is still a lot of work to do. </p>
 
 ## Concept
 ### Minimal Cost:
@@ -48,7 +48,7 @@ With dimensions of approximately 35 x 50 mm I have had good experiences in the 8
 ### Minimal current consumption
 Consistent implementation of the possibilities of the ATMega328 processor. Optimization of RF parameters. Optimization of powering the system. Use of energy-saving sensors.
 ### Maximum Battery life time
-The life time of a battery depends on its use case. it essentially consists of 4 components: 
+The life time of a battery depends on its use case. Mainly Four elements contribute to the battery life time: 
 1. The battery. TiNo sensors use a CR2032 coin cell. This kind of battery has a typical usable capacity of 200mAh.
 2. energy consumption of a single transmit pulse. I optimized the duration of the transmit pulse as well as the power consumption during the pulse.
 3. Sleep current. The sleep curren was optimized as well. using an external 32.678kHz clock crystal the processor works in sleep mode like a RTC (Real Time Clock). This way I measured sleep currents as low as 1.2µA. Without clock crystal the internal RC oscillator is used. This will consume approximately 4µA, which still is a very good value.
@@ -65,10 +65,10 @@ In some areas there is still room for improvement, admitted.
 There is a module available in the Boards Manager of the Arduino IDE.
 #### Straightforward Hardware
 ## How does it work?
-A TiNo is a sensor which takes periodically measurements and transmits the results using radio frequencies to a gateway. Usually this gateway consists of another TiNo, configured as a receiver node, and a Raspberyy Pi. The two communicate over the serial interface. The gateway receives the RF signal, decodes it, filters out erroneous data and communicates plausible data to the Raspberry Pi. Additionally the message is acknolegded if requested. The protocol used between the receiving TiNo and the Raspberry Pi is simple, but it could possibly follow any arbitrary standard, for example RFLink. 
+<p align='justify'>A TiNo is a sensor which takes periodically measurements and transmits the results using radio frequencies to a gateway. Usually this gateway consists of another TiNo, configured as a receiver node, and a Raspberyy Pi. The two communicate over the serial interface. The gateway receives the RF signal, decodes it, filters out erroneous data and communicates plausible data to the Raspberry Pi. Additionally the message is acknolegded if requested. The protocol used between the receiving TiNo and the Raspberry Pi is simple, but it could possibly follow any arbitrary standard, for example RFLink. 
 By default TiNos can react to external events, for example Reed contacts.
 A program running on the Raspberry Pi processes and records the data coming from the receiving TiNo. A web application can use these data and display them graphically. However, this is not (yet) part of the TiNo project. 
-Two TiNo's are required to establish a wireless connection. One needs to be configured as a "sender", the other one as a "receiver". 
+Two TiNo's are required to establish a wireless connection. One needs to be configured as a "sender", the other one as a "receiver". </p>
 
 
 ### Hardware architecture
