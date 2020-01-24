@@ -92,8 +92,15 @@ TiNo Boards are developped as simple as possible:
 
 ## IDE setup
 ### prerequisites
-You should know what the Arduino IDE is, and you need to install it on your PC. Also, you should know what a "sketch" is.
-The following is easier to understand if you know what a "bootloader" is, 
+- You should have some solder equipment and solder skills to build up the hardware.
+- You should know what the Arduino IDE is.
+- You need to install the Arduino IDE on your PC. 
+- You should know what a "sketch" is.
+- The following is easier to understand if you know what a "bootloader" is.
+- some basic knowledge of C/C++ is an advantage, but not necessarily required. 
+
+In case all that don't tell you anything, then it is better to purchase ready flashed and configured product. Write me an e-mail to nurazur@gmail.com and I will send you the current price list.
+
 ### Install libraries
 - launch Arduino IDE.
 - open `File->Preferences`.
@@ -110,12 +117,15 @@ For that, choose the version depending on your personal preferences `Tools->Setu
 
 Now the "Fuses" have to be programmed ("burned"). These are 3 Bytes of specially protected memory in the processor which determine the general behaviour of the processor; The meaning of each bit of these 3 bytes can be studied in the processor's data sheet.
 On [this web page](http://www.engbedded.com/fusecalc) it is possible to define or to decode the meaning. Generally speaking we define clock frequency of the processor,  external crystal or internal clock, and the size of the bootloader - if any.
-The process happens in the Arduino IDE simultaneously with flashing the bootloader. In the life time of a TiNo you do this exactly one time. After that you can flash sketches without "burning fuses". The term "Burn Bootloader" is somewhat confusing, because even if you don't want to use a bootloader you need to select this option just to burn the fuses. It should read exactly as "burn fuses and then flash bootloader".
+The process happens in the Arduino IDE simultaneously with flashing the bootloader. In the life time of a TiNo you do this exactly one time. After that you can flash sketches without "burning fuses". The term "Burn Bootloader" is somewhat confusing, because even if you don't want to use a bootloader you need to select this option just to burn the fuses. It should read exactly as "burn fuses and then flash bootloader". The bootloader itself is a pre-compiled program and is part of the TiNo libraries.
 
 To burn fuses and flash the bootloader (one-time operation):
-1. Connect Arduino Programmer to the ISP connector on TiNoan den ISP des Boards anschliessen
-2. in the IDE, select the COM Port of the programmers `Tools->Port`
-3. Click `Tools->Burn Bootloader`. If you choose to
+1. Connect Arduino Programmer to the ISP connector on TiNo board
+2. in the IDE, select the COM Port of the programmer `Tools->Port`
+3. Click `Tools->Burn Bootloader`. If you choose to burn fuses only, there will be an error message, because the Arduino IDE looks for a bootloader file to be flashed, but there isn't one defined. Don't worry, everything is alright -this is a bug on my side.
+
+### Alternative: avrdude
+<p align='justify'>Power users tend to setup the tool *avrdude* and use it directly from the command line (terminal window). This has a variety of advantages: one can easily query the fuse settings, flash or erase the EEPROM, or flash pre-compiled sketches (.hex files) directly. This also allows to use batch files, so that several steps during the configuration phase can be worked on one by one with one single command. </p>
 
 
 to be continued...
