@@ -65,7 +65,8 @@ In some areas there is still room for improvement, admitted.
 There is a module available in the Boards Manager of the Arduino IDE.
 #### Straightforward Hardware
 ## How does it work?
-<p align='justify'>A TiNo is a sensor which takes periodically measurements and transmits the results using radio frequencies to a gateway. Usually this gateway consists of another TiNo, configured as a receiver node, and a Raspberyy Pi. The two communicate over the serial interface. The gateway receives the RF signal, decodes it, filters out erroneous data and communicates plausible data to the Raspberry Pi. Additionally the message is acknolegded if requested. The protocol used between the receiving TiNo and the Raspberry Pi is simple, but it could possibly follow any arbitrary standard, for example RFLink. 
+<p align='justify'>A TiNo is a sensor which takes periodically measurements and transmits the results using radio frequencies to a gateway. Usually this gateway consists of another TiNo, configured as a receiver node, and a Raspberyy Pi. The two communicate over the serial interface. The receiving TiNo receives the RF signal, decodes it, filters out erroneous data and communicates plausible data to the Raspberry Pi. The message is acknoledged if requested. The protocol used between the receiving TiNo and the Raspberry Pi is simple, but it could possibly follow any arbitrary standard, for example RFLink. 
+
 By default TiNos can react to external events, for example Reed contacts.
 A program running on the Raspberry Pi processes and records the data coming from the receiving TiNo. A web application can use these data and display them graphically. However, this is not (yet) part of the TiNo project. 
 Two TiNo's are required to establish a wireless connection. One needs to be configured as a "sender", the other one as a "receiver". </p>
