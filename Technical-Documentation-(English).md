@@ -102,7 +102,7 @@ TiNo Boards are developped as simple as possible:
 
 In case all that don't tell you anything, then it is better to purchase ready flashed and configured product. Write me an e-mail to nurazur@gmail.com and I will send you the current price list.
 
-### Install libraries
+### Install TiNo library
 - launch Arduino IDE.
 - open `File->Preferences`.
 - at `Additional Boards Manager URL's` enter this link:
@@ -111,6 +111,23 @@ In case all that don't tell you anything, then it is better to purchase ready fl
 - search for `Tiny Node AVR Boards` in the boards manager.
 - click `Install`. 
 This installs all libraries required to operate the wireless protocol.
+
+
+### Install additional required libraries  
+Additionally you need the following libraries:
+- *SoftwareWire*        (for I2C Bus Sensors) ATTENTION: Use Version **1.4.1** later versions are not compatible!
+- *HTU21D_SoftwareWire* (for the HTU21D sensor)
+- *SHT3x_SoftwareWire*  (for the SHT3x sensor)
+- *PinChangeInterrupt*  (Interrupts are supported by default in sensor sketches)
+- *Lowpower*            (in case an external clock crystal is used)
+
+<p align ='justify'>These libraries are currently not part of the TiNo software package. <em>HTU21D_SoftwareWire</em> and <em>SHT3x_SoftwareWire</em> are in the TiNo Github repository. They need to be manually installed by copying into the standard Arduino library directory. The idea behind is that the libraries are of general purpose and could be used for any other arduino project.</p>
+
+## Compile and Flash Software
+There are two possibilities to flash code. provided you build a TiNo from scratch, you will need a programmer with [ISP Adapter](https://www.arduino.cc/en/Tutorial/ArduinoISP) in both cases. In case you purchase TiNo's they will be delivered with bootloader already installed.
+A programmer can easily be set up using a Arduino UNO. The two possibilities are:
+1. Flash a bootloader using the ISP Programmer as a one-time action. Sketches are then flashed using the bootloader and the serial interface, which is in common with the serial interface of the sketch. Advantage: during the development phase you use the same serial connection to flash and test.
+2. Flash the sketch directly  without bootloader over the ISP using the programmer. Since there is no bootloader code in flash memory, there is more flash space available.
 
 ### Burn Fuses, flash Bootloader
 <p align='justify'>The receiver (or "gateway") needs to be compiled for a board with 8MHz clock. Likewise, a sensor (sender) has to be compiled for a board with 1 MHz clock.
@@ -127,16 +144,6 @@ To burn fuses and flash the bootloader (one-time operation):
 
 ### Alternative: avrdude
 <p align='justify'>Power users tend to setup the tool `avrdude` and use it directly from the command line (terminal window). This has a variety of advantages: one can easily query the fuse settings, flash or erase the EEPROM, or flash pre-compiled sketches (.hex files) directly. This also allows to use batch files, so that several steps during the configuration phase can be worked on one by one with one single command. </p>
-
-### Install required libraries  
-Folgende Bibliotheken braucht man zusätzlich zur Installation des TiNo Boards:
-- *SoftwareWire*        (for I2C Bus Sensors) ATTENTION: Use Version **1.4.1** later versions are not compatible!
-- *HTU21D_SoftwareWire* (for the HTU21D sensor)
-- *SHT3x_SoftwareWire*  (for the SHT3x sensor)
-- *PinChangeInterrupt*  (Interrupts are supported by default in sensor sketches)
-- *Lowpower*            (in cas an external clock crystal is used)
-
-<p align ='justify'>These libraries are currently not part of the TiNo software package. <em>HTU21D_SoftwareWire</em> and <em>SHT3x_SoftwareWire</em> are in the TiNo Github repository. They need to be manually installed by copying into the standard Arduino library directory. The idea behind is that the libraries are of general purpose and could be used for any other arduino project.</p>
 
 
 to be continued...
