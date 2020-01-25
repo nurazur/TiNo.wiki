@@ -115,7 +115,7 @@ This installs all libraries required to operate the wireless protocol.
 
 ### Install additional required libraries  
 Additionally you need the following libraries:
-- *SoftwareWire*        (for I2C Bus Sensors) ATTENTION: Use Version **1.4.1** later versions are not compatible!
+- *SoftwareWire*        (for I2C Bus Sensors) ATTENTION: Use Version **1.4.1**. Later versions are **not** compatible!
 - *HTU21D_SoftwareWire* (for the HTU21D sensor)
 - *SHT3x_SoftwareWire*  (for the SHT3x sensor)
 - *PinChangeInterrupt*  (Interrupts are supported by default in sensor sketches)
@@ -158,5 +158,19 @@ To burn fuses and flash the bootloader (one-time operation):
 2. When using a Arduino (z.B.UNO) as programmer: Chose `Tools->Programmer` -> "Arduino as ISP" (***not*** "ArduinoISP"!). Otherwise chose the programmer that you use
 3. Connect the programmer with your PC and select its COM Port `Tools->Port`
 4. Click `sketch->Upload using Programmer`. Now the sketch will be compiled. Possibly there are warnings, but they can be ignored. Then the binary executable code is uploaded into the flash of the board. 
+
+## Configuration of Nodes
+After flashing the code TiNo sensor and receiver sketches do not fully work (unfortunately), they need configuration. The EEPROM has to be filled with useful data, the device needs "calibration".
+
+### EEPROMer Python tool
+After powering up the TiNo, it reads the EEPROM data. Since the data are encrypted, TiNo decrypts the data and calculates the checksum. 
+
+####If the calculated checksum is identical to the checksum in the EEPROM:
+on the serial port TiNo sends the word "CAL?". If 'y' is received within 250ms, then TiNo will enter calibration mode.
+Otherwise, if for example no answer is received, then TiNo sends the word "timeout". This is just a debug message. It shows that everything is OK. You see this message only when using a terminal program, such as minicom or TeraTerm.
+
+####If the calculated checksum is *not*identical to the checksum in the EEPROM:
+TiNo enters calibration mode.
+
 
 to be continued...
