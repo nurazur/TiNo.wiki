@@ -129,7 +129,7 @@ A programmer can easily be set up using a Arduino UNO. The two possibilities are
 1. Flash a bootloader using the ISP Programmer as a one-time action. Sketches are then flashed using the bootloader and the serial interface, which is in common with the serial interface of the sketch. Advantage: during the development phase you use the same serial connection to flash and test.
 2. Flash the sketch directly  without bootloader over the ISP using the programmer. Since there is no bootloader code in flash memory, there is more flash space available.
 
-### Burn Fuses, flash Bootloader
+### Burn Fuses, Flash Bootloader
 <p align='justify'>The receiver (or "gateway") needs to be compiled for a board with 8MHz clock. Likewise, a sensor (sender) has to be compiled for a board with 1 MHz clock.
 For that, choose the version depending on your personal preferences `Tools->Setup->Gateway, 8MHz, internal Osc` (without bootloader) or `Tools->Setup->Gateway, 8MHz, int.Osc., bootloader` (with bootloader). Analog to the setup of receiver boards, for a sensor board you need to chose, depending on your personal preferences, `Tools->Setup->Sensor, 1MHz, internal Osc.` (no bootloader) or `Tools->Setup->Sensor, 1MHz, int. Osc., bootloader` (with bootloader).</p>
 
@@ -138,12 +138,25 @@ On [this web page](http://www.engbedded.com/fusecalc) it is possible to define o
 <p align='justify'>The process happens in the Arduino IDE simultaneously with flashing the bootloader. In the life time of a TiNo you do this exactly one time. After that you can flash sketches without "burning fuses". The term "Burn Bootloader" is somewhat confusing, because even if you don't want to use a bootloader you need to select this option just to burn the fuses. It should read exactly as "burn fuses and then flash bootloader". The bootloader itself is a pre-compiled program and is part of the TiNo libraries.</p>
 
 To burn fuses and flash the bootloader (one-time operation):
-1. Connect Arduino Programmer to the ISP connector on TiNo board
-2. in the IDE, select the COM Port of the programmer `Tools->Port`
-3. Click `Tools->Burn Bootloader`. If you choose to burn fuses only, there will be an error message, because the Arduino IDE looks for a bootloader file to be flashed, but there isn't one defined. Don't worry, everything is alright -this is a bug on my side.
+1. Chose the correct TiNo board `Tools->Board: TiNo Boards` and then `Tools->Setup->...`
+2. Connect Arduino Programmer to the ISP connector on TiNo board
+3. in the IDE, select the COM Port of the programmer `Tools->Port`
+4. In case a Arduino (z.B.UNO) is used as programmer: Click `Tools->Programmer` and then chose "Arduino as ISP" (***not*** "ArduinoISP"!)
+5. Click `Tools->Burn Bootloader`. If you choose to burn fuses only, there will be an error message, because the Arduino IDE looks for a bootloader file to be flashed, but there isn't one defined. Don't worry, everything is alright -this is a bug on my side.
 
-### Alternative: avrdude
+#### Alternative: avrdude
 <p align='justify'>Power users tend to setup the tool `avrdude` and use it directly from the command line (terminal window). This has a variety of advantages: one can easily query the fuse settings, flash or erase the EEPROM, or flash pre-compiled sketches (.hex files) directly. This also allows to use batch files, so that several steps during the configuration phase can be worked on one by one with one single command. </p>
 
+### Flash Software
+#### Flash Software on a board *with* Bootloader:
+1. Chose the correct TiNo board `Tools->Board: TiNo Boards` and then `Tools->Setup->...
+2. Connect the TiNo board using a FTDA Adapter to your PC. Chose COM Port of serial interface: `Tools->Port`
+3. Click `Sketch->Upload`. The sketch will be compiled and then the binary executable is uploaded to the board.
+
+#### Flash  Software on a board *without* Bootloader:
+1. Chose the correct TiNo board `Tools->Board: TiNo Boards` and then `Tools->Setup->...`
+2. When using a Arduino (z.B.UNO) as programmer: Chose `Tools->Programmer` -> "Arduino as ISP" (***not*** "ArduinoISP"!). Otherwise chose the programmer that you use
+3. Connect the programmer with your PC and select its COM Port `Tools->Port`
+4. Click `sketch->Upload using Programmer`. Now the sketch will be compiled. Possibly there are warnings, but they can be ignored. Then the binary executable code is uploaded into the flash of the board. 
 
 to be continued...
