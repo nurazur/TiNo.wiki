@@ -124,6 +124,8 @@ Additionally you need the following libraries:
 <p align ='justify'>These libraries are currently not part of the TiNo software package. <em>HTU21D_SoftwareWire</em> and <em>SHT3x_SoftwareWire</em> are in the TiNo Github repository. They need to be manually installed by copying into the standard Arduino library directory. The idea behind is that the libraries are of general purpose and could be used for any other arduino project.</p>
 
 ## Compile and Flash Software
+[Burn Fuses, Flash Bootloader](burn-fuses-flash-software)
+
 There are two possibilities to flash code. provided you build a TiNo from scratch, you will need a programmer with [ISP Adapter](https://www.arduino.cc/en/Tutorial/ArduinoISP) in both cases. In case you purchase TiNo's they will be delivered with bootloader already installed.
 A programmer can easily be set up using a Arduino UNO. The two possibilities are:
 1. Flash a bootloader using the ISP Programmer as a one-time action. Sketches are then flashed using the bootloader and the serial interface, which is in common with the serial interface of the sketch. Advantage: during the development phase you use the same serial connection to flash and test.
@@ -146,6 +148,14 @@ To burn fuses and flash the bootloader (one-time operation):
 
 #### Alternative: avrdude
 <p align='justify'>Power users tend to setup the tool `avrdude` and use it directly from the command line (terminal window). This has a variety of advantages: one can easily query the fuse settings, flash or erase the EEPROM, or flash pre-compiled sketches (.hex files) directly. This also allows to use batch files, so that several steps during the configuration phase can be worked on one by one with one single command. </p>
+
+### Define a Network System Password
+The system password is a defined byte sequence in the source code of TiNo _*.ino_ files. 
+it looks like this (the passphrase is between quotes): `#define KEY  "TheQuickBrownFox"`
+The passphrase can consist of letters, numbers or special characters, the only important thing is that it has to have a length of exactly 16 characters. The passphrase `TheQuickBrownFox` is the default.
+****It is strongly recommended to change this for your own network.****
+
+### Define the Sensor Type
 
 ### Flash Software
 #### Flash Software on a board *with* Bootloader:
@@ -182,5 +192,14 @@ There are several command line options. The 2 most important are the serial port
 > The tinocal tools are different for version 1 and version 2 of TiNo software, they are <em>not</em> compatible with each other. Software of version 1 needs to be calibrated with tinocal version 1, software of version 2 needs to be calibrated with tinocal of version 2.
 
 <p align ='justify'>When starting the tinocal tool, first the serial port is opened. In case a real FTDA adapter (with DTR line) is connected, this will reset the TiNo. If the DTR line isn't available on your serial adapter, the DTR pin on the TiNo board has to be put to GND manually for a short period. Tinocal then does nothing but listening for the string <em>'CAL?'</em> on the serial interface. As soon as it has received the trigger word, it sends an acknowledgement <em>'y'</em>. The TiNo board on the other side of the interface waits for the acknowledgement and enters calibration mode if it receives <em>'y'</em> within 250ms.</p>
+
+As soon as tinocal signals the calibration mode, the password must be entered. This password is the system password, identical to the <em>KEY</em> parameter in the source code of the sketches. This key also is used to encrypt the messages sent over the air. The EEPROM is encrypted because otherwise a thief could reconfigure a TiNo completely (and do unintentional actions with it) without knowing the encryption key used to transmit messages. 
+
+#### Enter Password:
+- either: enter the password that is pre-configured in tinocal: `pwd<Enter>` 
+- or: there is a command line option that uses the pre-configured password: `-pwd`
+- or:  type the password. (it has to be identical with the compiled password in the sketch): `pw,<Passwort><Enter>` eingeben
+
+in TiNo source code, the password is defined like this: `#define KEY "TheQuickBrownFox"`
 
 to be continued...
