@@ -169,16 +169,18 @@ After powering up the TiNo, it reads the EEPROM data. Since the data are encrypt
 on the serial port TiNo sends the word "CAL?". If 'y' is received within 250ms, then TiNo will enter calibration mode.
 Otherwise, if for example no answer is received, then TiNo sends the word "timeout". This is just a debug message. It shows that everything is OK. You see this message only when using a terminal program, such as minicom or TeraTerm.
 
-#### If the calculated checksum is *not*identical to the checksum in the EEPROM:
+#### If the calculated checksum is *not* identical to the checksum in the EEPROM:
 TiNo enters calibration mode.
 
 
 The EEPROMer tool or TiNo calibration tool is called *tinocal_v009.py*. It runs with python 3 (tested with version 3.7) as well as with Pyhon 2.7.
-There are several command line options. The 2 most important are the serial port spec and the Baud rate. The Baud rate for a sender is 4800Bd, for a receiver it is 38400 Bd. Both, the sensor and the receiver can be calibrated with the same tool. 
+There are several command line options. The 2 most important are the serial port spec and the Baud rate. The Baud rate for a sender is 4800 Bd, for a receiver it is 38400 Bd. Both the sensor and the receiver can be calibrated with the same tool. 
 
 *Important notice:*
 
 > The Tool **tinocal** of version 1 works only on Python 2.7, it throws errors on Python 3.
 > The tinocal tools are different for version 1 and version 2 of TiNo software, they are <em>not</em> compatible with each other. Software of version 1 needs to be calibrated with tinocal version 1, software of version 2 needs to be calibrated with tinocal of version 2.
+
+<p align ='justify'>When starting the tinocal tool, first the serial port is opened. In case a real FTDA adapter (with DTR line) is connected, this will reset the TiNo. If the DTR line isn't available on your serial adapter, the DTR pin on the TiNo board has to be put to GND manually for a short period. Tinocal then does nothing but listening for the string <em>'CAL?'</em> on the serial interface. As soon as it has received the trigger word, it sends an acknowledgement <em>'y'</em>. The TiNo board on the other side of the interface waits for the acknowledgement and enters calibration mode if it receives <em>'y'</em> within 250ms.</p>
 
 to be continued...
