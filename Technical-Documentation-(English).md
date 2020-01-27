@@ -199,10 +199,10 @@ There are several command line options. The 2 most important are the serial port
 As soon as tinocal signals the calibration mode, the password must be entered. This password is the system password, identical to the <em>KEY</em> parameter in the source code of the sketches. This key also is used to encrypt the messages sent over the air. The EEPROM is encrypted because otherwise a thief could reconfigure a TiNo completely (and do unintentional actions with it) without knowing the encryption key used to transmit messages. 
 
 #### Enter Password:
-- either: enter the password that is pre-configured in tinocal: `pwd<Enter>` 
+- either: enter the password that is pre-configured in tinocal: `pwd<Enter>` This is just an abbreviation so you don't have to type the password again and again.
 - or: there is a command line option that uses the pre-configured password: `-pwd`
-- or:  type the password. (it has to be identical with the compiled password in the sketch): `pw,<Passwort><Enter>` eingeben
+- or:  type the password. (it has to be identical with the compiled password in the sketch): `pw,<Passwort><Enter>`
 
-in TiNo source code, the password is defined like this: `#define KEY "TheQuickBrownFox"`
+
 
 to be continued...
