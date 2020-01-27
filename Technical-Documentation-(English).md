@@ -196,7 +196,7 @@ There are several command line options. The 2 most important are the serial port
 
 <p align ='justify'>When starting the tinocal tool, first the serial port is opened. In case a real FTDA adapter (with DTR line) is connected, this will reset the TiNo. If the DTR line isn't available on your serial adapter, the DTR pin on the TiNo board has to be put to GND manually for a short period. Tinocal then does nothing but listening for the string <em>'CAL?'</em> on the serial interface. As soon as it has received the trigger word, it sends an acknowledgement <em>'y'</em>. The TiNo board on the other side of the interface waits for the acknowledgement and enters calibration mode if it receives <em>'y'</em> within 250ms.</p>
 
-As soon as tinocal signals the calibration mode, the password must be entered. This password is the system password, identical to the <em>KEY</em> parameter in the source code of the sketches. This key also is used to encrypt the messages sent over the air. The EEPROM is encrypted because otherwise a thief could reconfigure a TiNo completely (and do unintentional actions with it) without knowing the encryption key used to transmit messages. 
+<p align ='justify>As soon as tinocal signals the calibration mode, the password must be entered. This password is the system password, identical to the <em>KEY</em> parameter in the source code of the sketches. This key also is used to encrypt the messages sent over the air. The EEPROM is encrypted because otherwise a thief could reconfigure a TiNo completely (and do unintentional actions with it) without knowing the encryption key used to transmit messages.</p>
 
 #### Enter Password:
 - either: enter the password that is pre-configured in tinocal: `pwd<Enter>` This is just an abbreviation so you don't have to type the password again and again.
@@ -240,13 +240,22 @@ The most important activities can be triggered by command line options. Followin
 -pwd | Send the password as stored in tinocal 
 -cs|   read checksum from EEPROM
 -ls | List EEPROM data
--cp,<filename>| copy content of a file to TiNo
+-cp,< filename>| copy content of a file to TiNo
 -s | calculate and save checksum to TiNo
 -x | encrypt EEPROM and save Data
 -q | quit tinocal
 
 Here a example of a command line:
 
-`python tinocal_v009.py COM8 38400 -pwd -cp,receive_eeprom.cfg -ls -cs -x -q`
+`python tinocal_v009.py COM8 38400 -pwd -cp,receive_eeprom.cfg -ls -s -x -q`
 
+In this example tinocal connects to a TiNo board with COM8, 38400 Bd and processes the list of command line otions from left to right:
+1. `-pwd` sends the password that is provided in the source code of tinocal (can be changed by the user) 
+2. `-cp,receive_eeprom.cfg` copy the content of the file `receive_eeprom.cfg` from PC to TiNo board.
+2. `-ls` list content of of the EEPROM.
+3. `-s` calculate and save check checksum.
+4. `-x` leave calibration mode
+5. `-q` quit tinocal
+
+There are two versions of tinocal, one for Windows and another one for Linux based systems. 
 to be continued...
