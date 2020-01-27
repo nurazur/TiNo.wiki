@@ -124,7 +124,10 @@ Additionally you need the following libraries:
 <p align ='justify'>These libraries are currently not part of the TiNo software package. <em>HTU21D_SoftwareWire</em> and <em>SHT3x_SoftwareWire</em> are in the TiNo Github repository. They need to be manually installed by copying into the standard Arduino library directory. The idea behind is that the libraries are of general purpose and could be used for any other arduino project.</p>
 
 ## Compile and Flash Software
-[Burn Fuses, Flash Bootloader](#burn-fuses-flash-software)
+[Burn Fuses, Flash Bootloader](#burn-fuses-flash-bootloader)<br>
+[Define System Password](#define-a-network-system-password)<br>
+[Define Sensor Type](#define-the-sensor-type)<br>
+[Flash Software](#flash-software)<br>
 
 There are two possibilities to flash code. provided you build a TiNo from scratch, you will need a programmer with [ISP Adapter](https://www.arduino.cc/en/Tutorial/ArduinoISP) in both cases. In case you purchase TiNo's they will be delivered with bootloader already installed.
 A programmer can easily be set up using a Arduino UNO. The two possibilities are:
