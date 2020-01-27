@@ -203,6 +203,32 @@ As soon as tinocal signals the calibration mode, the password must be entered. T
 - or: there is a command line option that uses the pre-configured password: `-pwd`
 - or:  type the password. (it has to be identical with the compiled password in the sketch): `pw,<Passwort><Enter>`
 
+Now tinocal should display "Pass OK", and the actual configuration process can start.
+The following commands are supported:
 
+`help` lists all options.
+
+| Command  | Discription  | Syntax |                                                             
+|:-------|:--------------|:--------|
+|`exit` | terminate program
+|`help`  or `?` | print this help text
+|`c` | measure ADC and store in EEPROM.
+|`copy` or `cp` | copy file content to EEPROM. | `cp, <filename>`
+|`ri`| read 16 bit integer from EEPROM. | `ri(ead),<addr>`
+|`cs`| verify checksum.
+|`fe` | receive 10 packets from external source, calculate mean and store in EEPROM
+|`g` or `get` | store eeprom content to file. | `g(et),<filename>`
+|`ls`| List EEPROM configuration data.
+|`m` |          Measure VCC with calibrated values
+|`quit` or `q`| terminate program
+|`read`  or `r` | read from EEPROM. | `r(ead),<addr>`
+|`rf`| read float from EEPROM. | `ri(ead),<addr>`
+|`s` | request checksum update and store in EEPROM.
+|`vddcal` | calibrate VCC measurement. | `v(ddcal),<VCC at device in mV>`
+|`write` or `w` |  write value to to EEPROM.  | `w(rite),<addr>,<value>`
+|`wf` | write float value to EEPROM. | `wf,<addr>,<value>`
+|`wl` | write long int value to to EEPROM.  | `wl,<addr>,<value>`, value format can be hex
+|`wu` | write unsigned int value to EEPROM. | `wu,<addr>,<value>`
+|`x` | exit calibration mode and continue with loop()
 
 to be continued...
