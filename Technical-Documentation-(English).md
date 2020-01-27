@@ -209,7 +209,7 @@ The following commands are supported:
 `help` lists all options.
 
 | Command  | Discription  | Syntax |                                                             
-|:-------|:--------------|:--------|
+|:----|:--------------|:--------|
 |`exit` | terminate program
 |`help`  or `?` | print this help text
 |`c` | measure ADC and store in EEPROM.
