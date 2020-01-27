@@ -231,4 +231,22 @@ The following commands are supported:
 |`wu` | write unsigned int value to EEPROM. | `wu,<addr>,<value>`
 |`x` | exit calibration mode and continue with loop()
 
+<p align='justify'>Generally the tinocal tool is interactive, so one can "manually" write meaningful data into the EEPROM. However in practice this is sufficient only for making little changes or for testing the integrity of the EEPPROM data.
+More automation is in the works.</p>
+The most important activities can be triggered by command line options. Following options are supported:
+
+| Option | Description  |                                                                  
+|:-------|:--------------|
+-pwd | Send the password as stored in tinocal 
+-cs|   read checksum from EEPROM
+-ls | List EEPROM data
+-cp,<filename>| copy content of a file to TiNo
+-s | calculate and save checksum to TiNo
+-x | encrypt EEPROM and save Data
+-q | quit tinocal
+
+Here a example of a command line:
+
+`python tinocal_v009.py COM8 38400 -pwd -cp,receive_eeprom.cfg -ls -cs -x -q`
+
 to be continued...
