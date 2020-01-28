@@ -258,4 +258,26 @@ In this example tinocal connects to a TiNo board with COM8, 38400 Bd and process
 5. `-q` quit tinocal
 
 There are two versions of tinocal, one for Windows and another one for Linux based systems. 
+
+### EEPROM explained:
+Following parameters are defined in EEPROM:
+
+| Parameter |  Value | Description |
+|:----|:----|:----|
+NODEID| 0-255 | identification of TiNo
+NETWORKID | 0-255 | identification of the network, typically 210 *)
+GATEWAYID | 0-255 | Target identification (Gateway) to which messages are sent
+VCCatCAL | typ. 3300 mV | Value of the supply voltage at the time of calibration
+VCCADC_CAL | typ. 350 | calibrated ADC value.
+SENDDELAY | 0 - 65535 | time in seconds/8 that passes between measurements (max. 145 hours, approx. 6 days). If 0, the RTC timer is deactivated. **)
+FREQBAND | 43, 86 | 43 for the 433MHz Band, 86 for the 868MHz Band
+FREQ_CENTER | i.e. 865.000 | exact center frequency of the sender (must be identical for the entire network)
+TXPOWER | 0-31 | 31 = maximun power, 0 = minimum power, in 1dB Steps (valid for RFM69CW/HCW)
+REQUESTACK | 0 or 1 | defines if a received message must be acknoledged (1) or not (0)
+LEDCOUNT | 0 - 255 | set number of times a received messages is announced by a short blink of the LED ***)
+LEDPIN | 0, 8 | TiNo Pin of the LED (normally Pin D8). A value of zero indicates that the LED in't used and the pin is free for a interrupt
+RXPIN | 0 | without use. TiNo uses the module *Serial*.
+
+
+
 to be continued...
