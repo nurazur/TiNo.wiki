@@ -349,7 +349,7 @@ Due to the limited bill of material (BOM) and its simple construction it is real
 PCB's can be ordered at [seeedstudio](https://www.seeedstudio.com/fusion_pcb.html). From order to delivery it takes 3 weeks, however the quality is good at a reasonable price. Layouts are designed with [Autodesk Eagle](https://www.autodesk.com/products/eagle/overview) and are available at my [github repository](https://github.com/nurazur/TiNo/tree/master/eagle).
 ### Mechanics (Enclosures)
 Two PCB designs are presented:
-- The first PCB uses a RFM69HCW / RFM95 pin-out and fits to [Strapubox SP2043 Gehäuse](http://strapubox.de/modules/uploadmanager11/admin/index.php?action=file_download&file_id=163&location_id=0). In principle this is suited to build a LoRa Node, software is available online.
-- The second PCB uses the ppin-out of the RFM69CW / RFM12B and fits into [Strapubox MG307 Gehäuse](https://www.elv.de/strapubox-kunststoff-gehaeuse-mg-307-abs-45-x-30-x-22-mm-grau.html). This is the lowest cost variant, the enclosure costs less than 1 EUR, and the RFM69CW can be procured at lower cost than a RFM69HCW.
+- The first PCB uses a RFM69HCW / RFM95 pin-out and fits to [Strapubox SP2043 enclosure](http://strapubox.de/modules/uploadmanager11/admin/index.php?action=file_download&file_id=163&location_id=0). In principle this is suited to build a LoRa Node, software is available online.
+- The second PCB uses the ppin-out of the RFM69CW / RFM12B and fits into [Strapubox MG307 enclosure](https://de.elv.com/search?sSearch=strapubox+MG307). This is the lowest cost variant, the enclosure costs less than 1 EUR, and the RFM69CW can be procured at lower cost than a RFM69HCW.
 
 to be continued...
