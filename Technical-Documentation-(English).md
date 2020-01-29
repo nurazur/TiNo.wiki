@@ -1,4 +1,3 @@
-
 # Projekt Tino
 <p align='justify'>"**TI**ny **NO**de" : battery operated wireless sensor or wireless actor. 
 Object of the project is the development of small size, cost effective battery powered wireless sensors. The sensors communicate with gateways, like a Raspberry Pi. Targets of the development are:</p>
@@ -209,7 +208,7 @@ The following commands are supported:
 `help` lists all options.
 
 | Command  | Discription  | Syntax |                                                             
-|:----|:--------------|:--------|
+|---------|:--------------|:--------|
 |`exit` | terminate program
 |`help`  or `?` | print this help text
 |`c` | measure ADC and store in EEPROM.
@@ -225,7 +224,7 @@ The following commands are supported:
 |`rf`| read float from EEPROM. | `ri(ead),<addr>`
 |`s` | request checksum update and store in EEPROM.
 |`vddcal` | calibrate VCC measurement. | `v(ddcal),<VCC at device in mV>`
-|`write` or `w` |  write value to to EEPROM.  | `w(rite),<addr>,<value>`
+|`write` or `w`|  write value to to EEPROM.  | `w(rite),<addr>,<value>`
 |`wf` | write float value to EEPROM. | `wf,<addr>,<value>`
 |`wl` | write long int value to to EEPROM.  | `wl,<addr>,<value>`, value format can be hex
 |`wu` | write unsigned int value to EEPROM. | `wu,<addr>,<value>`
@@ -303,5 +302,54 @@ Following parameters are defined in EEPROM:
 |CHECKSUM | auto | calculated at the end of calibration process and automatically updated (Option 's')
 
 
+#### Notes:
+*) 210 is just to be compatible with the older RFM12B module. On RFM12B modules this value is fixed and cannot be changed.
+
+**) Setting SENDELAY=0 deactivates the timer and activates sleep mode. The microprocessor wakes up only on external interrupts ("PCI").
+
+<p align = 'justify'>***) In standard use cases the LED isn't necessary, it is actually a debug utility. It is possible to determine if the LED blinks when a message is sent. A number > 0 defines the number of messages after start up that are accommodated with a short blink. The default is 1.</p>
+
+#### PCI Trigger Byte Bit Setting:
+
+PCIxTrigger bits 0 and 1:
+
+| Bit Setting | Definition |
+|---|---|
+|0b0000xx00 | LOW
+|0b0000xx01 | CHANGE
+|0b0000xx10 | FALLING (default)
+|0b0000xx11 | RISING
+
+PCIxTrigger bits 2 and 3:
+
+| Bit Setting | Definition |
+|---|---|
+|0b000000xx | INPUT
+|0b000001xx | OUTPUT
+|0b000010xx | INPUT_PULLUP  (default)
+
+Example:
+0b00001010 = 0x0A - 10 (Dec) = INPUT_PULLUP und FALLING
+This is the default. The internal pullup is part of the hardware debouncing circuit with a resistor and a capacitor.
+
+## Building a TiNo
+Due to the limited bill of material (BOM) and its simple construction it is really straightforward to build a TiNo, provided some elementary solder skills
+### Pre-requisites: What is needed?
+#### Hardware
+- USB-Serial Adapter: FTDI or compatible, CH340 works as well. Pay attention to the pin-out, und always adjust the jumper or switch to 3.3V! The adapter should have the DTR line available.
+- ISP-Programmer (if TiNo is built up from scratch)
+- Gateway: something that can open a serial port, read and write to it, display and store messages like a PC, Raspberry Pi, ESP8266,...
+- solder iron and accessories. it should be n fine soldering iron for electronics, not an iron that is operated with gas.
+
+#### Software
+- Python
+- Arduino IDE
+
+### Printed Circuit Board (PCB)
+PCB's can be ordered at [seeedstudio](https://www.seeedstudio.com/fusion_pcb.html). From order to delivery it takes 3 weeks, however the quality is good at a reasonable price. Layouts are designed with [Autodesk Eagle](https://www.autodesk.com/products/eagle/overview) and are available at my [github repository](https://github.com/nurazur/TiNo/tree/master/eagle).
+### Mechanics (Enclosures)
+Two PCB designs are presented:
+-[x] The first PCB uses a RFM69HCW / RFM95 pin-out and fits to [Strapubox SP2043 Gehäuse](http://strapubox.de/modules/uploadmanager11/admin/index.php?action=file_download&file_id=163&location_id=0). In principle this is suited to build a LoRa Node, software is available online.
+<p align='justify'> The second PCB uses the ppin-out of the RFM69CW / RFM12B and fits into [Strapubox MG307 Gehäuse](https://www.elv.de/strapubox-kunststoff-gehaeuse-mg-307-abs-45-x-30-x-22-mm-grau.html). This is the lowest cost variant, the enclosure costs less than 1 EUR, and the RFM69CW can be procured at lower cost than a RFM69HCW.</p>
 
 to be continued...
