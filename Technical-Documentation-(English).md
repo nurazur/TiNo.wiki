@@ -350,6 +350,30 @@ PCB's can be ordered at [seeedstudio](https://www.seeedstudio.com/fusion_pcb.htm
 ### Mechanics (Enclosures)
 Two PCB designs are presented:
 - The first PCB uses a RFM69HCW / RFM95 pin-out and fits to [Strapubox SP2043 enclosure](http://strapubox.de/modules/uploadmanager11/admin/index.php?action=file_download&file_id=163&location_id=0). In principle this is suited to build a LoRa Node, software is available online.
-- The second PCB uses the ppin-out of the RFM69CW / RFM12B and fits into [Strapubox MG307 enclosure](https://de.elv.com/search?sSearch=strapubox+MG307). This is the lowest cost variant, the enclosure costs less than 1 EUR, and the RFM69CW can be procured at lower cost than a RFM69HCW.
+- The second PCB uses the pin-out of the RFM69CW / RFM12B and fits into [Strapubox MG307 enclosure](https://de.elv.com/search?sSearch=strapubox+MG307). This is the lowest cost variant, the enclosure costs less than 1 EUR, and the RFM69CW can be procured at lower cost than a RFM69HCW.
 
-to be continued...
+## Elektronics
+### Circuit Diagram
+The special thing about TiNo is its simplicity. The circuit diagram is really straightforward.
+- The core functionality is delivered by its microprocessor and the RF module. The RF module communicates over its SPI bus, these are GPIO's D10(SS) D11(MOSI), D12(MISO) und D13(SCK). Additionally the RF driver needs an external interrupt, GPIO 2 (D2 is used for this). This interrupt triggers when a packet has been received or a packet has been sent. 
+- These exact GPIO's are being used by the ISP (In-System_Programmer) adapter, because flashing the processor uses the SPI bus as well. 
+- There is a 10kOhm pullup at the  SS pin (D10) to avoid the RF module to interfere on the SPI bus during the programming process. This pullup causes no additional current in sleep mode.
+- Optionally the PCB can be populated with an clock crystal (32.768 KHz). The crystal needs two load capacitors of 6pF or 12pF depending on its specification. 
+- At start-up and for testing the device a LED is very useful. The LED is connected to digital GPIO 8 (D8). Depending on the TiNo PCB the LED can be used in SMD or wired form factor.
+- For practical reasons a FTDI adapter is available. its pin-out is identical to the pin-out of the Arduino Pro Mini. For this reason there are adapters available with this exact pin-out.
+- The I2C Bus is connected to GPIO Ports A4 (SCL) und A5(SCK). I2C bus components are supplied through GPIO D9, so in sleep mode they are completely powered off and don't cause sleep currents.  Both lines of the I2C need pull-up resistors. If a HTU21D/SHT2x module is used instead of the on-board IC, then those resistors aren't needed because the pull-ups are already mounted on the module.
+
+
+### Bill of Material
+The prices for components fluctuate strongly. Therefore, the prices shown below are only to be understood as a guide.
+
+| Component | Price | Remark |
+|---|---|----|
+|ATMega328p-au | ~ 1.20 EUR | 40 pin TQFP 
+|RFM69CW | ~ 1.50 EUR  |
+|HTU21D Sensor | ~ 1.30 EUR | IC's in DFN-6 package cost the same in low qty.
+|enclosure | ca. 0.70  - 1.20 | depending on type
+|Battery holder | 0.10 |
+|other |0.05 | resistors, capacitors, LED in SMD form factor*)
+
+*) a low amount of different values is required, which simplifies the BOM.
