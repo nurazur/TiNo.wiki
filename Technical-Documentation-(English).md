@@ -237,13 +237,13 @@ The most important activities can be triggered by command line options. Followin
 
 | Option | Description  |                                                                  
 |:-------|:--------------|
--pwd | Send the password as stored in tinocal 
--cs|   read checksum from EEPROM
--ls | List EEPROM data
--cp,< filename>| copy content of a file to TiNo
--s | calculate and save checksum to TiNo
--x | encrypt EEPROM and save Data
--q | quit tinocal
+|-pwd | Send the password as stored in tinocal 
+|-cs|   read checksum from EEPROM
+|-ls | List EEPROM data
+|-cp,< filename>| copy content of a file to TiNo
+|-s | calculate and save checksum to TiNo
+|-x | encrypt EEPROM and save Data
+|-q | quit tinocal
 
 Here a example of a command line:
 
@@ -264,19 +264,43 @@ Following parameters are defined in EEPROM:
 
 | Parameter |  Value | Description |
 |:----|:----|:----|
-NODEID| 0-255 | identification of TiNo
-NETWORKID | 0-255 | identification of the network, typically 210 *)
-GATEWAYID | 0-255 | Target identification (Gateway) to which messages are sent
-VCCatCAL | typ. 3300 mV | Value of the supply voltage at the time of calibration
-VCCADC_CAL | typ. 350 | calibrated ADC value.
-SENDDELAY | 0 - 65535 | time in seconds/8 that passes between measurements (max. 145 hours, approx. 6 days). If 0, the RTC timer is deactivated. **)
-FREQBAND | 43, 86 | 43 for the 433MHz Band, 86 for the 868MHz Band
-FREQ_CENTER | i.e. 865.000 | exact center frequency of the sender (must be identical for the entire network)
-TXPOWER | 0-31 | 31 = maximun power, 0 = minimum power, in 1dB Steps (valid for RFM69CW/HCW)
-REQUESTACK | 0 or 1 | defines if a received message must be acknoledged (1) or not (0)
-LEDCOUNT | 0 - 255 | set number of times a received messages is announced by a short blink of the LED ***)
-LEDPIN | 0, 8 | TiNo Pin of the LED (normally Pin D8). A value of zero indicates that the LED in't used and the pin is free for a interrupt
-RXPIN | 0 | without use. TiNo uses the module *Serial*.
+|NODEID| 0-255 | identification of TiNo
+|NETWORKID | 0-255 | identification of the network, typically 210 *)
+|GATEWAYID | 0-255 | Target identification (Gateway) to which messages are sent
+|VCCatCAL | typ. 3300 mV | Value of the supply voltage at the time of calibration
+|VCCADC_CAL | typ. 350 | calibrated ADC value.
+|SENDDELAY | 0 - 65535 | time in seconds/8 that passes between measurements (max. 145 hours, approx. 6 days). If 0, the RTC timer is deactivated. **)
+|FREQBAND | 43, 86 | 43 for the 433MHz Band, 86 for the 868MHz Band
+|FREQ_CENTER | i.e. 865.000 | exact center frequency of the sender (must be identical for the entire network)
+|TXPOWER | 0-31 | 31 = maximun power, 0 = minimum power, in 1dB Steps (valid for RFM69CW/HCW)
+|REQUESTACK | 0 or 1 | defines if a received message must be acknoledged (1) or not (0)
+|LEDCOUNT | 0 - 255 | set number of times a received messages is announced by a short blink of the LED ***)
+|LEDPIN | 0, 8 | TiNo Pin of the LED (normally Pin D8). A value of zero indicates that the LED in't used and the pin is free for a interrupt
+|RXPIN | 0 | not used. TiNo uses the module *Serial*.
+|TXPIN | 1 | not used.
+|SDAPIN | 0 - 21 | default: 18 (A4) - SDA pin of the I2C bus
+|SCLPIN | 0 - 21 | default: 19 (A5) - SCL pin of the I2C bus
+|I2CPOWERPIN | 0- 21 | default: 9 (D9) power supply for sensor components
+|PCI0PIN | 0 -21, 128 | usually 3 - 9. Pin used for interrupt PCI0
+|PCI0TRIGGER | 0b0000xxxx | kind of interrupt. see below.
+|PCI1PIN | 0 -21, 128 | unused interrupts are declared with the value 128
+|PCI1TRIGGER |  0b0000xxxx|
+|PCI2PIN | 0 -21, 128 |
+|PCI2TRIGGER|  0b0000xxxx|
+|PCI3PIN| 0 -21, 128 |
+|PCI3TRIGGER|  0b0000xxxx|
+|USE_CRYSTAL_RTC | auto | **do not edit!** written by the sketch.
+|ENCRYPTION_ENABLE | 0 or 1 | 1 = encrypt messages
+|FEC_ENABLE | 0 or 1 | 1 = use Forward Error Correction
+|INTERLEAVER_ENABLE | 0 or 1 | 1 = use Interleaver
+|EEPROM_VERSION_NUMBER | auto | **do not edit!** written by the sketch.
+|SOFTWAREVERSION_NUMBER| auto | **do not edit!** written by the sketch.
+|TXGAUSS_SHAPING | 0,1,2,3 | default: 0. determines BT of Gauss Shaping (advanced)
+|SERIAL_ENABLE | 0 or 1 | default 1. determines the activation of the serial port
+|IS_RFM69HW | 0 or 1 | 0 = RFM69CW is used. 1 =  RFM69**H**CW is used
+|PABOOST | 0, 1, 2, 3| default: 0. Only valid for RFM69HCW: determines the High-Power parameters (advanced)
+|FDEV_STEPS | +/- | Frequeny correction at room temperature (simple calibration of the 32 MHz crystal of the RFM)
+|CHECKSUM | auto | calculated at the end of calibration process and automatically updated (Option 's')
 
 
 
