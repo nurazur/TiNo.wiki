@@ -1,6 +1,6 @@
 # Projekt Tino
-<p align='justify'>"**TI**ny **NO**de" : battery operated wireless sensor or wireless actor. 
-Object of the project is the development of small size, cost effective battery powered wireless sensors. The sensors communicate with gateways, like a Raspberry Pi. Targets of the development are:</p>
+"**TI**ny **NO**de" : battery operated wireless sensor or wireless actor. 
+Object of the project is the development of small size, cost effective battery powered wireless sensors. The sensors communicate with gateways, like a Raspberry Pi. Targets of the development are:
 
 
 - low cost (BOM below 5 Euro)
