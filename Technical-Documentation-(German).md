@@ -64,7 +64,8 @@ Die TiNo Boards sind so einfach wie möglich aufgebaut:
 - Status LED
 - auf manchen Boards ist eine optionale SMA Buchse vorgesehen (externe Antenne)
 - alle Boards sind jeweils für ein bestimmtes Gehäuse konzipiert, können aber auch anderweitig eingesetzt werden. 
-
+![TiNo HP Anschlüsse Oberseite](https://github.com/nurazur/TiNo/blob/master/TiNo-HP-Top-Pinout.jpg)
+![TiNo HP Anschlüsse Unterseite](https://github.com/nurazur/TiNo/blob/master/TiNo-HP-Bottom-Pinout.jpg)
 ### Softwarearchitektur
 ![TiNo Sensor Software Architektur](https://github.com/nurazur/TiNo/blob/master/sw_flow.jpg)
 
