@@ -28,11 +28,11 @@ PCBs fit into low cost PVC boxes with the size of a matchbox that are readily av
 - [Compile and Flash Software](#compile-and-flash-software)
 - [Configuration of Nodes](#configuration-of-nodes)
 - [Build a TiNo](#build-a-tino)
-- [Elektronics](#electronics)
+- [Electronics](#electronics)
 - [Printed Circuit Boards (PCB's)](#printed-circuit-boards-pcbs)
 - [Mechanics](#mechanics)
 
-## Project Discription
+## Project Description
 <p align='justify'>A TiNo sensor takes measurements periodically, for example a temperature reading, and transmits the result over the air to a base station (gateway). The gateway then processes the received data and stores them, which, for example, can be used by cloud services. TiNo can also be used as a monitoring system, for example it can report the opening of doors or windows.
 
 The development started searching for commercially available and affordable enclosures and estimating the required real estate for the PCB's.
@@ -51,7 +51,7 @@ Consistent implementation of the possibilities of the ATMega328 processor. Optim
 The life time of a battery depends on its use case. Mainly Four elements contribute to the battery life time: 
 1. The battery. TiNo sensors use a CR2032 coin cell. This kind of battery has a typical usable capacity of 200mAh.
 2. energy consumption of a single transmit pulse. I optimized the duration of the transmit pulse as well as the power consumption during the pulse.
-3. Sleep current. The sleep curren was optimized as well. using an external 32.678kHz clock crystal the processor works in sleep mode like a RTC (Real Time Clock). This way I measured sleep currents as low as 1.2µA. Without clock crystal the internal RC oscillator is used. This will consume approximately 4µA, which still is a very good value.
+3. Sleep current. The sleep current was optimized as well. using an external 32.678kHz clock crystal the processor works in sleep mode like a RTC (Real Time Clock). This way I measured sleep currents as low as 1.2µA. Without clock crystal the internal RC oscillator is used. This will consume approximately 4µA, which still is a very good value.
 4. The number of transmit pulses per time. With a rate of one pulse per minute the current consumption of the pulses dominates. With a rate of one pulse per hour the sleep current outweighs the current consumption of the transmit pulses.
 A typical temperature/humidity sensor transmits one pulse every 30 minutes, so a CR2032 cell should have a life time of 5 years or even longer. 
 In case you understand German,[in my Blog](https://nurazur.wordpress.com/2018/02/25/batterielebensdauer-eines-tx-nodes-verlaengern-mit-einem-32-768-khz-quarz/) I have explained all this extensively.
@@ -65,14 +65,14 @@ In some areas there is still room for improvement, admitted.
 There is a module available in the Boards Manager of the Arduino IDE.
 #### Straightforward Hardware
 ## How does it work?
-<p align='justify'>A TiNo is a sensor which takes periodically measurements and transmits the results using radio frequencies to a gateway. Usually this gateway consists of another TiNo, configured as a receiver node, and a Raspberyy Pi. The two communicate over the serial interface. The receiving TiNo receives the RF signal, decodes it, filters out erroneous data and communicates plausible data to the Raspberry Pi. The message is acknoledged if requested. The protocol used between the receiving TiNo and the Raspberry Pi is simple, but it could possibly follow any arbitrary standard, for example RFLink.</p>
+<p align='justify'>A TiNo is a sensor which takes periodically measurements and transmits the results using radio frequencies to a gateway. Usually this gateway consists of another TiNo, configured as a receiver node, and a Raspberry Pi. The two communicate over the serial interface. The receiving TiNo receives the RF signal, decodes it, filters out erroneous data and communicates plausible data to the Raspberry Pi. The message is acknowledged if requested. The protocol used between the receiving TiNo and the Raspberry Pi is simple, but it could possibly follow any arbitrary standard, for example RFLink.</p>
 <p align='justify'>By default TiNos can react to external events, for example Reed contacts.
 A program running on the Raspberry Pi processes and records the data coming from the receiving TiNo. A web application can use these data and display them graphically. However, this is not (yet) part of the TiNo project. 
 Two TiNo's are required to establish a wireless connection. One needs to be configured as a "sender", the other one as a "receiver".</p>
 
 
 ### Hardware architecture
-TiNo Boards are developped as simple as possible:
+TiNo Boards are developed as simple as possible:
 - directly powered by a 3V battery.
 - ATMega328p-au processor
 - RFM69CW or RFM69HCW or RFM95 module from HopeRF
@@ -84,7 +84,7 @@ TiNo Boards are developped as simple as possible:
 - configurable GPIO's usable for external digital events
 - Status LED
 - some Boards have a optional SMA socket for an external antenna
-- all PCB's are conceptually developped for defined enclodures, but can be used otherwise (of course!)
+- all PCB's are conceptually developed for defined enclosures, but can be used otherwise (of course!)
 ![TiNo-HP Top pin out](https://github.com/nurazur/TiNo/blob/master/TiNo-HP-Top-Pinout.jpg)![TiNo HP Bottom pins](https://github.com/nurazur/TiNo/blob/master/TiNo-HP-Bottom-Pinout.jpg)
 ### Software architecture
 ![TiNo Sensor Software Architektur](https://github.com/nurazur/TiNo/blob/master/sw_flow.jpg)
@@ -137,7 +137,7 @@ A programmer can easily be set up using a Arduino UNO. The two possibilities are
 <p align='justify'>The receiver (or "gateway") needs to be compiled for a board with 8MHz clock. Likewise, a sensor (sender) has to be compiled for a board with 1 MHz clock.
 For that, choose the version depending on your personal preferences `Tools->Setup->Gateway, 8MHz, internal Osc` (without bootloader) or `Tools->Setup->Gateway, 8MHz, int.Osc., bootloader` (with bootloader). Analog to the setup of receiver boards, for a sensor board you need to chose, depending on your personal preferences, `Tools->Setup->Sensor, 1MHz, internal Osc.` (no bootloader) or `Tools->Setup->Sensor, 1MHz, int. Osc., bootloader` (with bootloader).</p>
 
-<p align='justify'>Now the "Fuses" have to be programmed ("burned"). These are 3 Bytes of specially protected memory in the processor which determine the general behaviour of the processor; The meaning of each bit of these 3 bytes can be studied in the processor's data sheet.
+<p align='justify'>Now the "Fuses" have to be programmed ("burned"). These are 3 Bytes of specially protected memory in the processor which determine the general behavior of the processor; The meaning of each bit of these 3 bytes can be studied in the processor's data sheet.
 On [this web page](http://www.engbedded.com/fusecalc) it is possible to define or to decode the meaning. Generally speaking we define clock frequency of the processor,  external crystal or internal clock, and the size of the bootloader - if any.</p>
 <p align='justify'>The process happens in the Arduino IDE simultaneously with flashing the bootloader. In the life time of a TiNo you do this exactly one time. After that you can flash sketches without "burning fuses". The term "Burn Bootloader" is somewhat confusing, because even if you don't want to use a bootloader you need to select this option just to burn the fuses. It should read exactly as "burn fuses and then flash bootloader". The bootloader itself is a pre-compiled program and is part of the TiNo libraries.</p>
 
@@ -185,7 +185,7 @@ Otherwise, if for example no answer is received, then TiNo sends the word "timeo
 TiNo enters calibration mode.
 
 
-The EEPROMer tool or TiNo calibration tool is called *tinocal_v009.py*. It runs with python 3 (tested with version 3.7) as well as with Pyhon 2.7.
+The EEPROMer tool or TiNo calibration tool is called *tinocal_v009.py*. It runs with python 3 (tested with version 3.7) as well as with Python 2.7.
 There are several command line options. The 2 most important are the serial port spec and the Baud rate. The Baud rate for a sender is 4800 Bd, for a receiver it is 38400 Bd. Both the sensor and the receiver can be calibrated with the same tool. 
 
 *Important notice:*
@@ -207,7 +207,7 @@ The following commands are supported:
 
 `help` lists all options.
 
-| Command  | Discription  | Syntax |                                                             
+| Command  | Description  | Syntax |                                                             
 |---------|:--------------|:--------|
 |`exit` | terminate program
 |`help`  or `?` | print this help text
@@ -271,10 +271,10 @@ Following parameters are defined in EEPROM:
 |SENDDELAY | 0 - 65535 | time in seconds/8 that passes between measurements (max. 145 hours, approx. 6 days). If 0, the RTC timer is deactivated. **)
 |FREQBAND | 43, 86 | 43 for the 433MHz Band, 86 for the 868MHz Band
 |FREQ_CENTER | i.e. 865.000 | exact center frequency of the sender (must be identical for the entire network)
-|TXPOWER | 0-31 | 31 = maximun power, 0 = minimum power, in 1dB Steps (valid for RFM69CW/HCW)
-|REQUESTACK | 0 or 1 | defines if a received message must be acknoledged (1) or not (0)
+|TXPOWER | 0-31 | 31 = maximum power, 0 = minimum power, in 1dB Steps (valid for RFM69CW/HCW)
+|REQUESTACK | 0 or 1 | defines if a received message must be acknowledged (1) or not (0)
 |LEDCOUNT | 0 - 255 | set number of times a received messages is announced by a short blink of the LED ***)
-|LEDPIN | 0, 8 | TiNo Pin of the LED (normally Pin D8). A value of zero indicates that the LED in't used and the pin is free for a interrupt
+|LEDPIN | 0, 8 | TiNo Pin of the LED (normally Pin D8). A value of zero indicates that the LED isn't used and the pin is free for a interrupt
 |RXPIN | 0 | not used. TiNo uses the module *Serial*.
 |TXPIN | 1 | not used.
 |SDAPIN | 0 - 21 | default: 18 (A4) - SDA pin of the I2C bus
@@ -291,14 +291,14 @@ Following parameters are defined in EEPROM:
 |USE_CRYSTAL_RTC | auto | **do not edit!** written by the sketch.
 |ENCRYPTION_ENABLE | 0 or 1 | 1 = encrypt messages
 |FEC_ENABLE | 0 or 1 | 1 = use Forward Error Correction
-|INTERLEAVER_ENABLE | 0 or 1 | 1 = use Interleaver
+|INTERLEAVER_ENABLE | 0 or 1 | 1 = use interleaver
 |EEPROM_VERSION_NUMBER | auto | **do not edit!** written by the sketch.
 |SOFTWAREVERSION_NUMBER| auto | **do not edit!** written by the sketch.
 |TXGAUSS_SHAPING | 0,1,2,3 | default: 0. determines BT of Gauss Shaping (advanced)
 |SERIAL_ENABLE | 0 or 1 | default 1. determines the activation of the serial port
 |IS_RFM69HW | 0 or 1 | 0 = RFM69CW is used. 1 =  RFM69**H**CW is used
 |PABOOST | 0, 1, 2, 3| default: 0. Only valid for RFM69HCW: determines the High-Power parameters (advanced)
-|FDEV_STEPS | +/- | Frequeny correction at room temperature (simple calibration of the 32 MHz crystal of the RFM)
+|FDEV_STEPS | +/- | Frequency correction at room temperature (simple calibration of the 32 MHz crystal of the RFM)
 |CHECKSUM | auto | calculated at the end of calibration process and automatically updated (Option 's')
 
 
@@ -330,7 +330,7 @@ PCIxTrigger bits 2 and 3:
 
 Example:
 0b00001010 = 0x0A - 10 (Dec) = INPUT_PULLUP und FALLING
-This is the default. The internal pullup is part of the hardware debouncing circuit with a resistor and a capacitor.
+This is the default. The internal pullup is part of the hardware debounce circuit with a resistor and a capacitor.
 
 ## Building a TiNo
 Due to the limited bill of material (BOM) and its simple construction it is really straightforward to build a TiNo, provided some elementary solder skills
@@ -352,13 +352,13 @@ Two PCB designs are presented:
 - The first PCB uses a RFM69HCW / RFM95 pin-out and fits to [Strapubox SP2043 enclosure](http://strapubox.de/modules/uploadmanager11/admin/index.php?action=file_download&file_id=163&location_id=0). In principle this is suited to build a LoRa Node, software is available online.
 - The second PCB uses the pin-out of the RFM69CW / RFM12B and fits into [Strapubox MG307 enclosure](https://de.elv.com/search?sSearch=strapubox+MG307). This is the lowest cost variant, the enclosure costs less than 1 EUR, and the RFM69CW can be procured at lower cost than a RFM69HCW.
 
-## Elektronics
+## Electronics
 ### Circuit Diagram
 The special thing about TiNo is its simplicity. The circuit diagram is really straightforward.
 - The core functionality is delivered by its microprocessor and the RF module. The RF module communicates over its SPI bus, these are GPIO's D10(SS) D11(MOSI), D12(MISO) und D13(SCK). Additionally the RF driver needs an external interrupt, GPIO 2 (D2 is used for this). This interrupt triggers when a packet has been received or a packet has been sent. 
-- These exact GPIO's are being used by the ISP (In-System_Programmer) adapter, because flashing the processor uses the SPI bus as well. 
+- These exact GPIO's are being used by the ISP (In-System-Programmer) adapter, because flashing the processor uses the SPI bus as well. 
 - There is a 10kOhm pullup at the  SS pin (D10) to avoid the RF module to interfere on the SPI bus during the programming process. This pullup causes no additional current in sleep mode.
-- Optionally the PCB can be populated with an clock crystal (32.768 KHz). The crystal needs two load capacitors of 6pF or 12pF depending on its specification. 
+- Optionally the PCB can be populated with an clock crystal (32.768 kHz). The crystal needs two load capacitors of 6pF or 12pF depending on its specification. 
 - At start-up and for testing the device a LED is very useful. The LED is connected to digital GPIO 8 (D8). Depending on the TiNo PCB the LED can be used in SMD or wired form factor.
 - For practical reasons a FTDI adapter is available. its pin-out is identical to the pin-out of the Arduino Pro Mini. For this reason there are adapters available with this exact pin-out.
 - The I2C Bus is connected to GPIO Ports A4 (SCL) und A5(SCK). I2C bus components are supplied through GPIO D9, so in sleep mode they are completely powered off and don't cause sleep currents.  Both lines of the I2C need pull-up resistors. If a HTU21D/SHT2x module is used instead of the on-board IC, then those resistors aren't needed because the pull-ups are already mounted on the module.
