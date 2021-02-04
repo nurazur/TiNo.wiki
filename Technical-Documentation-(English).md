@@ -85,7 +85,7 @@ TiNo Boards are developped as simple as possible:
 - Status LED
 - some Boards have a optional SMA socket for an external antenna
 - all PCB's are conceptually developped for defined enclodures, but can be used otherwise (of course!)
-
+![TiNo-HP Top pin out](https://github.com/nurazur/TiNo/blob/master/TiNo-HP-Top-Pinout.jpg)![TiNo HP Bottom pins](https://github.com/nurazur/TiNo/blob/master/TiNo-HP-Bottom-Pinout.jpg)
 ### Software architecture
 ![TiNo Sensor Software Architektur](https://github.com/nurazur/TiNo/blob/master/sw_flow.jpg)
 
